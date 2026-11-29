@@ -19,9 +19,16 @@
   };
 
   environment.systemPackages = with pkgs; [
- xwayland-satellite
-  noctalia
-fuzzel
+    dig # tool check dns
+    brave
+    bat # tool works same as cat but go with color enhanced
+    blesh
+    file
+    man-pages
+    man-pages-posix
+    xwayland-satellite
+    noctalia
+    fuzzel
     stow
     lazygit
     tealdeer
@@ -91,4 +98,10 @@ fuzzel
       commandLineArgs = "--ozone-platform=x11";
     })
   ];
+
+  documentation = {
+    enable = true;
+    man.enable = true;
+    dev.enable = true;
+  };
 }

@@ -1,5 +1,7 @@
 { config, pkgs, ... }:
 {
+  # ⚠️ BẮT BUỘC — thiếu cái này thì build không được
+  nixpkgs.config.allowUnfree = true;
 
   services.xserver.videoDrivers = [
     "amdgpu"
@@ -8,26 +10,30 @@
 
   hardware.graphics = {
     enable = true;
-    enable32Bit = true; # Hữu ích cho Steam/Wine
+    enable32Bit = true;
   };
 
   hardware.nvidia = {
     modesetting.enable = true;
-
-    # GTX 1650 thuộc Turing, hỗ trợ NVIDIA open kernel modules.
+    powerManagement = {
+      enable = true;
+      finegrained = true; # Turing (GTX 1650) hỗ trợ, giúp tắt GPU khi không dùng
+    };
     open = true;
-
     nvidiaSettings = true;
+
+    # Khai báo explicit để tránh ambiguity
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
 
     prime = {
       offload = {
         enable = true;
         enableOffloadCmd = true;
       };
-
-      # THAY bằng địa chỉ GPU thực tế của bạn.
-      amdgpuBusId = "PCI:5:0:0";
-      nvidiaBusId = "PCI:1:0:0";
+      # ⚠️ Định dạng MỚI: PCI:<bus>@<domain>:<device>:<func>
+      # Kiểm tra lại bằng: lspci | grep -i vga
+      amdgpuBusId = "PCI:5@0:0:0";
+      nvidiaBusId = "PCI:1@0:0:0";
     };
   };
 }
