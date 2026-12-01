@@ -32,8 +32,6 @@
   # Install firefox.
   programs.firefox.enable = true;
 
-  services.cloudflare-warp.enable = true;
-
   services.flatpak.enable = true;
 
   xdg.icons.enable = true;

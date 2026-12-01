@@ -1,1 +1,7 @@
-{ ... }: { imports = [ ./docker.nix ./nginx.nix ]; }
+{ ... }: {
+  imports = [
+    ./docker.nix
+    ./nginx.nix
+    ./cloudflared-tunnel.nix
+  ];
+}
