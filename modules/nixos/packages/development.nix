@@ -20,24 +20,21 @@
 
   environment.systemPackages = with pkgs; [
     dig # tool check dns
-    brave
+    brave # browser
     bat # tool works same as cat but go with color enhanced
-    blesh
     file
     man-pages
     man-pages-posix
     xwayland-satellite
-    noctalia
-    fuzzel
-    stow
-    lazygit
-    tealdeer
-    tmux
-    eza
-    lazydocker
-    oh-my-posh
-    alacritty
-    kdePackages.kamoso
+    stow # dotfiles manager
+    lazygit # minimal git UI
+    tealdeer # composit all guideline for tools
+    tmux # shell controller
+    eza # same as command "ls"
+    lazydocker # minimal docker UI
+    oh-my-posh # custome for zsh
+    alacritty # terminal
+    kdePackages.kamoso # webcam
     pkgs-unstable.chatgpt
     adwaita-icon-theme
     corefonts
@@ -45,7 +42,7 @@
     # home-manager
     discord
     telegram-desktop
-    vegeta
+    vegeta # APi Performance tools
     wpsoffice-cn
     mindustry
     postman
@@ -65,7 +62,6 @@
     python314
     maven
     obsidian
-    dotnet-sdk_11
     gcc
     gnutar
     cargo
