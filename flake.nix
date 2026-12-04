@@ -4,6 +4,10 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    openscreen = {
+      url = "github:getopenscreen/openscreen";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # home-manager = {
     #   url = "github:nix-community/home-manager/release-26.05";
     #   inputs.nixpkgs.follows = "nixpkgs";
@@ -19,6 +23,7 @@
     { self
     , nixpkgs
     , nixpkgs-unstable
+    , openscreen
     # , home-manager
     , zalo-for-linux
     , yazi
@@ -38,6 +43,8 @@
         modules = [
           # home-manager.nixosModules.home-manager
           zalo-for-linux.nixosModules.default
+          openscreen.nixosModules.default
+          { programs.openscreen.enable = true; }
           ({ pkgs, ... }: {
             environment.systemPackages = [
               (yazi.packages.${pkgs.stdenv.hostPlatform.system}.default.override {

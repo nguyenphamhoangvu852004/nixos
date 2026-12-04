@@ -60,6 +60,7 @@
     nodejs_24
     pnpm
     python314
+    uv
     maven
     obsidian
     gcc

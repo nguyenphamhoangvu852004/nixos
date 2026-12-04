@@ -66,10 +66,31 @@
         "type": "github"
       }
     },
+    "openscreen": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796329744,
+        "narHash": "sha256-ZBLTxcjQigNGi7cdf2TmAXKQIkqxc2IVCdeaSlcNHnw=",
+        "owner": "getopenscreen",
+        "repo": "openscreen",
+        "rev": "dcc56c7146358910b16f09a2d71a6f06309acbc0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "getopenscreen",
+        "repo": "openscreen",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "openscreen": "openscreen",
         "yazi": "yazi",
         "zalo-for-linux": "zalo-for-linux"
       }
